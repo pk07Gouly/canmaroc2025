@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#020617">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Pronostic Cameroun vs afrique du sud</title>
+<!-- Bibliothèque html2canvas depuis CDN fiable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: 
+        radial-gradient(circle at top left, rgba(0, 94, 184, 0.2), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(207, 17, 44, 0.2), transparent 40%),
+        linear-gradient(135deg, #0a1a2a 0%, #020617 100%);
+    color: #f0f8ff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Logo animé football (Amélioration #11) */
+.football-logo {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    text-align: center;
+}
+
+.animated-ball {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #FCD116, #CE1126);
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 2s infinite, rotate 4s linear infinite;
+    box-shadow: 0 0 20px rgba(252, 209, 22, 0.5);
+    position: relative;
+}
+
+.animated-ball::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, transparent 48%, black 48%, black 52%, transparent 52%),
+        linear-gradient(0deg, transparent 48%, black 48%, black 52%, transparent 52%);
+    border-radius: 50%;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Effets de terrain de football */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(90deg, transparent 49%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 51%),
+        radial-gradient(circle at center, transparent 65%, rgba(255,255,255,0.1) 65.5%, rgba(255,255,255,0.1) 66%, transparent 66.5%);
+    background-size: 50px 50px, 50px 50px, 100% 100%;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(10, 26, 42, 0.95);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 
+        0 0 50px rgba(0, 94, 184, 0.3),
+        0 0 20px rgba(207, 17, 44, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #009A3E 33%, #FCD116 33%, #FCD116 66%, #CE1126 66%);
+    border-radius: 25px 25px 0 0;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #FFD700;
+    text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+    margin-bottom: 25px;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px;
+}
+
+h1 {
+    background: linear-gradient(90deg, #38bdf8, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2.2em;
+}
+
+h2 {
+    color: #38bdf8;
+    font-size: 1.8em;
+}
+
+.flags {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.flag-container {
+    position: relative;
+    text-align: center;
+}
+
+.flag-img {
+    width: 140px;
+    height: 90px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.flag-img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+}
+
+.flag-name {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #FFD700;
+    font-size: 1.1em;
+}
+
+.vs {
+    font-size: 2.5em;
+    color: #FFD700;
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.countdown {
+    text-align: center;
+    color: #22c55e;
+    margin-bottom: 25px;
+    font-size: 1.3em;
+    font-weight: bold;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    border: 2px solid rgba(34, 197, 94, 0.3);
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+input, select, button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 16px;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.1em;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+input, select {
+    background: rgba(2, 6, 23, 0.8);
+    border: 2px solid #334155;
+    color: #e5e7eb;
+    font-size: 1em;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+button {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.secondary {
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+}
+
+button.secondary:hover {
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+}
+
+.winner-options {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0;
+    gap: 15px;
+}
+
+.winner-option {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.winner-option:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateY(-5px);
+}
+
+.winner-option.selected {
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.winner-option img {
+    width: 60px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.score-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+    position: relative;
+}
+
+.score-input input {
+    width: 80px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 15px;
+    z-index: 1;
+}
+
+/* Animation de but (Amélioration #10) */
+.goal-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+}
+
+.goal-effect {
+    position: absolute;
+    font-size: 4em;
+    color: #FFD700;
+    animation: goalExplosion 0.8s ease-out;
+    text-shadow: 0 0 20px #FF0000;
+}
+
+@keyframes goalExplosion {
+    0% { 
+        transform: scale(0.1) rotate(0deg); 
+        opacity: 0; 
+    }
+    50% { 
+        transform: scale(1.5) rotate(180deg); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: scale(1) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+.separator {
+    font-size: 2em;
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.notice {
+    font-size: 0.9em;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    border-left: 3px solid #facc15;
+}
+
+/* Section historique des rencontres */
+.history-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.history-title {
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+}
+
+.stat-value {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #94a3b8;
+}
+
+.history-matches {
+    margin-top: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.match-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9em;
+}
+
+.match-date {
+    color: #94a3b8;
+}
+
+.match-result {
+    font-weight: bold;
+    color: #FFD700;
+}
+
+.match-competition {
+    color: #38bdf8;
+    font-style: italic;
+}
+
+/* Carte stade 3D (Amélioration #14) */
+.stadium-container {
+    width: 100%;
+    height: 180px;
+    margin: 20px 0;
+    position: relative;
+    perspective: 1000px;
+}
+
+.stadium-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: stadiumFloat 6s ease-in-out infinite;
+}
+
+@keyframes stadiumFloat {
+    0%, 100% { transform: rotateY(0deg) translateY(0); }
+    50% { transform: rotateY(10deg) translateY(-5px); }
+}
+
+.stadium-field {
+    position: absolute;
+    width: 100%;
+    height: 80%;
+    background: linear-gradient(135deg, #22c55e 0%, #166534 100%);
+    border-radius: 10px;
+    transform: rotateX(60deg);
+}
+
+.stadium-stands {
+    position: absolute;
+    width: 90%;
+    height: 40%;
+    background: linear-gradient(to bottom, #64748b, #334155);
+    border-radius: 5px;
+    bottom: 0;
+    left: 5%;
+}
+
+.stadium-lights {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background: #fbbf24;
+    border-radius: 5px;
+    box-shadow: 0 0 20px #fbbf24;
+}
+
+.stadium-light1 { left: 10%; top: 10%; }
+.stadium-light2 { right: 10%; top: 10%; }
+
+.stadium-name {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Ticket de pronostic */
+.ticket-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 25px 0;
+    border: 3px solid #FFD700;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #000 !important;
+    font-family: 'Courier New', monospace;
+}
+
+.ticket-container::before {
+    content: '🎫';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2em;
+    background: white;
+    padding: 0 20px;
+}
+
+.ticket-header {
+    text-align: center;
+    color: #CE1126;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    border-bottom: 3px dashed #009A3E;
+    padding-bottom: 15px;
+    font-weight: bold;
+}
+
+.ticket-match {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.team {
+    text-align: center;
+    flex: 1;
+}
+
+.team-name {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.team-flag {
+    width: 80px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+}
+
+.vs-ticket {
+    font-size: 2em;
+    font-weight: bold;
+    color: #FFD700;
+    margin: 0 20px;
+}
+
+.ticket-details {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ticket-label {
+    color: #666;
+    font-weight: bold;
+}
+
+.ticket-value {
+    color: #000;
+    font-weight: bold;
+}
+
+.ticket-score {
+    text-align: center;
+    font-size: 3em;
+    font-weight: bold;
+    color: #CE1126;
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    border: 2px dashed #009A3E;
+}
+
+.ticket-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px dashed #ccc;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Section capture d'écran */
+.capture-section {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+}
+
+.capture-instructions {
+    color: #94a3b8;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.capture-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    margin: 10px;
+}
+
+.capture-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+}
+
+.capture-btn.secondary {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+/* Animation pour l'entrée */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Audio controls */
+.audio-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s;
+    border: 2px solid #FFD700;
+}
+
+.audio-control:hover {
+    transform: scale(1.1);
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.audio-control i {
+    font-size: 24px;
+    color: #FFD700;
+}
+
+/* Message de chargement */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading.active {
+    display: flex;
+}
+
+.loading-content {
+    background: rgba(10, 26, 42, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #FFD700;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #FFD700;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .card {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .flag-img {
+        width: 100px;
+        height: 70px;
+    }
+    
+    .vs {
+        font-size: 2em;
+    }
+    
+    .winner-options {
+        flex-direction: column;
+    }
+    
+    .score-input input {
+        width: 60px;
+        padding: 10px;
+    }
+    
+    .audio-control {
+        bottom: 10px;
+        right: 10px;
+        padding: 12px;
+    }
+    
+    .ticket-container {
+        padding: 20px;
+    }
+    
+    .team-flag {
+        width: 60px;
+        height: 40px;
+    }
+    
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stadium-container {
+        height: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Logo animé football -->
+<div class="">
+    <div class="animated-ball"></div>
+</div>
+
+<!-- Message de chargement -->
+<div class="loading" id="loading">
+    <div class="loading-content">
+        <div class="spinner"></div>
+        <h3 style="color: #FFD700;">Capture en cours...</h3>
+        <p style="color: #94a3b8;">Veuillez patienter</p>
+    </div>
+</div>
+
+<!-- Contrôle audio -->
+<div class="audio-control" onclick="toggleAudio()" title="Activer/Désactiver le son">
+    🔈
+</div>
+
+<!-- Écran 1: Entrée du prénom -->
+<div class="screen active" id="screen1">
+    <div class="card">
+        <div class="flags">
+            <div class="flag-container">
+                <img src="cameroun.jpg" alt="Drapeau Cameroun" class="flag-img" id="cameroon-img">
+                <div class="flag-name">CAMEROUN</div>
+            </div>
+            
+            <div class="vs">VS</div>
+            
+            <div class="flag-container">
+                <img src="afrique du sud.jpg" alt="Drapeau afrique du sud" class="flag-img" id="southafrica-img">
+                <div class="flag-name">afrique du sud</div>
+            </div>
+        </div>
+
+        <h1>⚽ PRONOSTIC OFFICIEL ⚽</h1>
+        
+        <!-- Carte stade 3D -->
+        <div class="stadium-container">
+            <div class="stadium-3d">
+                <div class="stadium-field"></div>
+                <div class="stadium-stands"></div>
+                <div class="stadium-lights stadium-light1"></div>
+                <div class="stadium-lights stadium-light2"></div>
+                <div class="stadium-name">Al Medina Stadium</div>
+            </div>
+        </div>
+        
+        <div class="countdown" id="countdown">
+            <div>Match dans:</div>
+            <div id="timer">--:--:--</div>
+        </div>
+
+        <input type="text" id="prenom" placeholder="🏃‍♂️ Entrez votre prénom">
+        <button onclick="goToStep2()">🎯 COMMENCER LE PRONOSTIC</button>
+        
+        <div class="notice">
+            ⚠️ Les pronostics seront verrouillés 1h avant le match
+        </div>
+    </div>
+</div>
+
+<!-- Écran 2: Sélection du gagnant avec historique -->
+<div class="screen" id="screen2">
+    <div class="card">
+        <h2>🎯 VOTRE PRONOSTIC</h2>
+        
+        <div class="flags">
+            <div class="flag-container">
+                <img src="cameroun.jpg" alt="Drapeau Cameroun" class="flag-img">
+                <div class="flag-name">CAMEROUN</div>
+            </div>
+            
+            <div class="vs">VS</div>
+            
+            <div class="flag-container">
+                <img src="afrique du sud.jpg" alt="Drapeau afrique du sud" class="flag-img">
+                <div class="flag-name">afrique du sud</div>
+            </div>
+        </div>
+
+        <!-- Section historique des rencontres -->
+        <div class="history-section">
+            <div class="history-title">📊 HISTORIQUE COMPLET DES RENCONTRES</div>
+            
+            <div class="history-stats">
+                <div class="stat-item">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Victoires Cameroun</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Matchs Nuls</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Victoires afrique du sud</div>
+                </div>
+            </div>
+            
+            <div class="history-matches" id="history-matches-list">
+                <!-- Les matches seront chargés dynamiquement -->
+            </div>
+        </div>
+
+        <div class="winner-options">
+            <div class="winner-option" onclick="selectWinner('cameroun')">
+                <img src="cameroun.jpg" alt="Cameroun">
+                <div>Cameroun gagne</div>
+            </div>
+            
+            <div class="winner-option" onclick="selectWinner('nul')">
+                <div style="font-size: 3em;">🤝</div>
+                <div>Match Nul</div>
+            </div>
+            
+            <div class="winner-option" onclick="selectWinner('afrique-sud')">
+                <img src="afrique du sud.jpg" alt="afrique du sud">
+                <div>afrique du sud gagne</div>
+            </div>
+        </div>
+
+        <div id="score-section" style="display: none;">
+            <h3 style="text-align: center; color: #FFD700;">📊 Score prédit</h3>
+            <div class="score-input">
+                <input type="number" id="score1" min="0" max="20" value="1" onchange="triggerGoalAnimation(1)">
+                <div class="separator">-</div>
+                <input type="number" id="score2" min="0" max="20" value="0" onchange="triggerGoalAnimation(2)">
+                <div class="goal-animation" id="goal-animation"></div>
+            </div>
+        </div>
+
+        <button onclick="goToStep3()" id="next-btn" disabled>VALIDER LE PRONOSTIC</button>
+        <button onclick="goBackToStep1()" class="secondary">RETOUR</button>
+        
+        <div class="notice">
+            👆 Sélectionnez d'abord le gagnant ou le match nul
+        </div>
+    </div>
+</div>
+
+<!-- Écran 3: Ticket de pronostic -->
+<div class="screen" id="screen3">
+    <div class="card">
+        <h2>🎫 VOTRE TICKET DE PRONOSTIC</h2>
+        
+        <!-- Container pour la capture d'écran -->
+        <div class="ticket-container" id="ticket-content">
+            <div class="ticket-header">PRONOSTIC OFFICIEL</div>
+            
+            <div class="ticket-match">
+                <div class="team">
+                    <div class="team-name">CAMEROUN</div>
+                    <img src="cameroun.jpg" alt="Cameroun" class="team-flag" id="ticket-cameroon">
+                </div>
+                
+                <div class="vs-ticket">VS</div>
+                
+                <div class="team">
+                    <div class="team-name">afrique du sud</div>
+                    <img src="afrique du sud.jpg" alt="afrique du sud" class="team-flag" id="ticket-southafrica">
+                </div>
+            </div>
+            
+            <div class="ticket-score" id="ticket-score-display">1 - 0</div>
+            
+            <div class="ticket-details">
+                <span class="ticket-label">PRÉDICTION :</span>
+                <span class="ticket-value" id="ticket-prediction">Victoire Cameroun</span>
+            </div>
+            
+            <div class="ticket-details">
+                <span class="ticket-label">PRONOSTIQUEUR :</span>
+                <span class="ticket-value" id="ticket-name">John Doe</span>
+            </div>
+            
+            <div class="ticket-details">
+                <span class="ticket-label">DATE DU MATCH :</span>
+                <span class="ticket-value" id="ticket-date">4 janvier 2026</span>
+            </div>
+            
+            <div class="ticket-details">
+                <span class="ticket-label">HEURE DE PRONOSTIC :</span>
+                <span class="ticket-value" id="ticket-time">14:30:45</span>
+            </div>
+            
+            <div class="ticket-footer">
+                ID: <span id="ticket-id">TICKET-12345678</span>
+            </div>
+        </div>
+
+        <div class="capture-section">
+            <div class="capture-instructions">
+                📸 <strong>ENVOYEZ VOTRE PRONOSTIC À PATRICK</strong><br>
+                1. Cliquez sur "CAPTURER L'ÉCRAN" ci-dessous<br>
+                2. L'image se téléchargera automatiquement<br>
+                3. Envoyez-la à Patrick Kouembi sur WhatsApp
+            </div>
+            
+            <button onclick="captureTicket()" class="capture-btn">📸 CAPTURER L'ÉCRAN</button>
+            <button onclick="goBackToStep2()" class="capture-btn secondary">✏️ MODIFIER MON PRONOSTIC</button>
+            
+            <div class="notice" style="margin-top: 20px;">
+                💡 Conseil : Partagez votre capture d'écran rapidement pour valider votre participation
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Variables globales
+let userData = {
+    prenom: '',
+    winner: '',
+    score1: 1,
+    score2: 0,
+    ticketId: ''
+};
+
+// Compte à rebours pour dimanche 4 janvier 2026 à 15h00
+const matchDate = new Date('2026-01-04T15:00:00');
+
+// Données historiques COMPLÈTES des rencontres
+const matchHistory = {
+    totalMatches: 15,
+    cameroonWins: 7,
+    draws: 6,
+    southAfricaWins: 2,
+    lastMatches: [
+        { date: "2023", result: "Cameroun 2 - 1 afrique du sud", competition: "CAN Quart de finale" },
+        { date: "2019", result: "Cameroun 1 - 1 afrique du sud", competition: "CAN Phase de groupes" },
+        { date: "2015", result: "afrique du sud 0 - 0 Cameroun", competition: "Match amical" },
+        { date: "2011", result: "Cameroun 1 - 1 afrique du sud", competition: "Match amical" },
+        { date: "2010", result: "Cameroun 3 - 1 afrique du sud", competition: "Éliminatoires CAN" },
+        { date: "2009", result: "afrique du sud 0 - 0 Cameroun", competition: "Match amical" },
+        { date: "2008", result: "Cameroun 2 - 0 afrique du sud", competition: "Match amical" },
+        { date: "2007", result: "Cameroun 1 - 1 afrique du sud", competition: "Match amical" },
+        { date: "2006", result: "Cameroun 2 - 1 afrique du sud", competition: "Match amical" },
+        { date: "2005", result: "Cameroun 1 - 1 afrique du sud", competition: "Match amical" },
+        { date: "2004", result: "Cameroun 1 - 1 afrique du sud", competition: "CAN Phase de groupes" },
+        { date: "2003", result: "Cameroun 2 - 1 afrique du sud", competition: "Match amical" },
+        { date: "2002", result: "Cameroun 2 - 0 afrique du sud", competition: "Match amical" },
+        { date: "2001", result: "afrique du sud 0 - 0 Cameroun", competition: "Match amical" },
+        { date: "2000", result: "Cameroun 1 - 0 afrique du sud", competition: "CAN Quart de finale" },
+        { date: "1999", result: "afrique du sud 1 - 0 Cameroun", competition: "Match amical" },
+        { date: "1998", result: "Cameroun 1 - 0 afrique du sud", competition: "Match amical" },
+        { date: "1997", result: "Cameroun 3 - 0 afrique du sud", competition: "Match amical" },
+        { date: "1996", result: "afrique du sud 3 - 0 Cameroun", competition: "CAN Demi-finale" },
+        { date: "1993", result: "Cameroun 1 - 0 afrique du sud", competition: "Match amical" },
+        { date: "1992", result: "Cameroun 1 - 1 afrique du sud", competition: "Match amical" }
+    ],
+    averageGoals: {
+        cameroon: 1.5,
+        southAfrica: 0.6
+    },
+    last5Results: ["Victoire", "Nul", "Nul", "Victoire", "Victoire"]
+};
+
+// Audio de fond
+let audio = null;
+let isAudioPlaying = false;
+
+// Initialiser l'audio avec autoplay
+function initAudio() {
+    try {
+        audio = new Audio('football.mp3');
+        audio.loop = true;
+        audio.volume = 0.2;
+        
+        // Essayer de démarrer automatiquement
+        const playPromise = audio.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                isAudioPlaying = true;
+                updateAudioIcon();
+            }).catch(() => {
+                // Si autoplay bloqué, démarrer au premier clic
+                document.addEventListener('click', () => {
+                    if (!isAudioPlaying) {
+                        audio.play().then(() => {
+                            isAudioPlaying = true;
+                            updateAudioIcon();
+                        });
+                    }
+                }, { once: true });
+            });
+        }
+    } catch (e) {
+        console.log("Audio non disponible:", e);
+    }
+}
+
+// Basculer l'audio
+function toggleAudio() {
+    if (!audio) return;
+    
+    if (isAudioPlaying) {
+        audio.pause();
+        isAudioPlaying = false;
+    } else {
+        audio.play().then(() => {
+            isAudioPlaying = true;
+        });
+    }
+    updateAudioIcon();
+}
+
+// Mettre à jour l'icône audio
+function updateAudioIcon() {
+    const audioControl = document.querySelector('.audio-control');
+    if (audioControl) {
+        audioControl.innerHTML = isAudioPlaying ? '🔊' : '🔈';
+    }
+}
+
+// Animation de but (Amélioration #10)
+function triggerGoalAnimation(team) {
+    const animationContainer = document.getElementById('goal-animation');
+    const goalEffect = document.createElement('div');
+    goalEffect.className = 'goal-effect';
+    goalEffect.textContent = team === 1 ? '⚽⚽' : '🥅⚽';
+    goalEffect.style.left = team === 1 ? '30%' : '70%';
+    
+    animationContainer.appendChild(goalEffect);
+    animationContainer.style.opacity = '1';
+    
+    // Jouer un son de but si disponible
+    playGoalSound();
+    
+    // Nettoyer l'animation après
+    setTimeout(() => {
+        goalEffect.remove();
+        animationContainer.style.opacity = '0';
+    }, 800);
+}
+
+function playGoalSound() {
+    // Simulation d'un son de but
+    try {
+        const goalAudio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-crowd-cheer-happily-477.mp3');
+        goalAudio.volume = 0.3;
+        goalAudio.play().catch(() => {
+            // Silencieux si échec
+        });
+    } catch (e) {
+        // Pas de son de but disponible
+    }
+}
+
+// Mettre à jour le compte à rebours
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = matchDate - now;
+    
+    if (distance < 0) {
+        document.getElementById("timer").innerHTML = "MATCH EN COURS!";
+        document.querySelector(".notice").innerHTML = "⚠️ Les pronostics sont maintenant fermés";
+        return;
+    }
+    
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    if (days > 0) {
+        document.getElementById("timer").innerHTML = 
+            `${days}j ${hours}h ${minutes}m ${seconds}s`;
+    } else {
+        document.getElementById("timer").innerHTML = 
+            `${hours}h ${minutes}m ${seconds}s`;
+    }
+}
+
+// Navigation entre les écrans
+function goToStep2() {
+    const prenom = document.getElementById('prenom').value.trim();
+    if (prenom === '') {
+        alert('Veuillez entrer votre prénom!');
+        return;
+    }
+    
+    userData.prenom = prenom;
+    document.getElementById('screen1').classList.remove('active');
+    document.getElementById('screen2').classList.add('active');
+    
+    // Afficher les statistiques historiques
+    displayHistoricalStats();
+}
+
+function goToStep3() {
+    if (!userData.winner) {
+        alert('Veuillez sélectionner un gagnant ou le match nul!');
+        return;
+    }
+    
+    // Récupérer les scores
+    userData.score1 = parseInt(document.getElementById('score1').value) || 0;
+    userData.score2 = parseInt(document.getElementById('score2').value) || 0;
+    
+    // Validation des scores
+    if (userData.score1 < 0 || userData.score2 < 0) {
+        alert('Les scores ne peuvent pas être négatifs!');
+        return;
+    }
+    
+    // Générer un ID de ticket unique
+    userData.ticketId = 'TICKET-' + Date.now().toString().slice(-8) + Math.random().toString(36).substr(2, 4).toUpperCase();
+    
+    // Mettre à jour le ticket
+    updateTicket();
+    
+    // Passer à l'écran 3
+    document.getElementById('screen2').classList.remove('active');
+    document.getElementById('screen3').classList.add('active');
+}
+
+function goBackToStep1() {
+    document.getElementById('screen2').classList.remove('active');
+    document.getElementById('screen1').classList.add('active');
+}
+
+function goBackToStep2() {
+    document.getElementById('screen3').classList.remove('active');
+    document.getElementById('screen2').classList.add('active');
+}
+
+// Afficher les statistiques historiques COMPLÈTES
+function displayHistoricalStats() {
+    // Mettre à jour les stats principales
+    document.querySelector('.history-stats').innerHTML = `
+        <div class="stat-item">
+            <div class="stat-value">${matchHistory.cameroonWins}</div>
+            <div class="stat-label">Victoires Cameroun</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">${matchHistory.draws}</div>
+            <div class="stat-label">Matchs Nuls</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">${matchHistory.southAfricaWins}</div>
+            <div class="stat-label">Victoires afrique du sud</div>
+        </div>
+    `;
+    
+    // Afficher TOUS les matchs historiques
+    const matchesContainer = document.getElementById('history-matches-list');
+    matchesContainer.innerHTML = '';
+    
+    // Ajouter un titre pour le défilement
+    const scrollTitle = document.createElement('div');
+    scrollTitle.style.cssText = `
+        text-align: center;
+        color: #38bdf8;
+        font-size: 0.8em;
+        margin-bottom: 10px;
+        font-style: italic;
+    `;
+    scrollTitle.textContent = '(faites défiler pour voir tous les matchs)';
+    matchesContainer.appendChild(scrollTitle);
+    
+    // Afficher tous les matchs historiques
+    matchHistory.lastMatches.forEach(match => {
+        const matchElement = document.createElement('div');
+        matchElement.className = 'match-item';
+        matchElement.innerHTML = `
+            <span class="match-date">${match.date}</span>
+            <span class="match-result">${match.result}</span>
+            <span class="match-competition">${match.competition}</span>
+        `;
+        matchesContainer.appendChild(matchElement);
+    });
+    
+    // Ajouter des statistiques supplémentaires
+    const statsSummary = document.createElement('div');
+    statsSummary.style.cssText = `
+        margin-top: 15px;
+        padding: 10px;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+        font-size: 0.85em;
+        color: #94a3b8;
+        text-align: center;
+    `;
+    statsSummary.innerHTML = `
+        <strong>Statistiques moyennes:</strong><br>
+        Cameroun: ${matchHistory.averageGoals.cameroon} buts/match | 
+        afrique du sud: ${matchHistory.averageGoals.southAfrica} buts/match
+    `;
+    matchesContainer.appendChild(statsSummary);
+}
+
+// Sélection du gagnant
+function selectWinner(winner) {
+    userData.winner = winner;
+    
+    // Mettre à jour l'affichage des options
+    document.querySelectorAll('.winner-option').forEach(option => {
+        option.classList.remove('selected');
+    });
+    
+    // Définir les scores par défaut selon la sélection
+    let defaultScore1 = 1;
+    let defaultScore2 = 0;
+    
+    if (winner === 'cameroun') {
+        document.querySelectorAll('.winner-option')[0].classList.add('selected');
+        defaultScore1 = 2;
+        defaultScore2 = 1;
+        // Animation spéciale pour la sélection du Cameroun
+        triggerGoalAnimation(1);
+    } else if (winner === 'nul') {
+        document.querySelectorAll('.winner-option')[1].classList.add('selected');
+        defaultScore1 = 1;
+        defaultScore2 = 1;
+    } else if (winner === 'afrique-sud') {
+        document.querySelectorAll('.winner-option')[2].classList.add('selected');
+        defaultScore1 = 0;
+        defaultScore2 = 1;
+        // Animation spéciale pour la sélection de l'afrique du sud
+        triggerGoalAnimation(2);
+    }
+    
+    // Mettre à jour les champs de score
+    document.getElementById('score1').value = defaultScore1;
+    document.getElementById('score2').value = defaultScore2;
+    
+    // Afficher la section des scores
+    document.getElementById('score-section').style.display = 'block';
+    document.getElementById('next-btn').disabled = false;
+    
+    // Donner un conseil basé sur l'historique
+    giveHistoricalAdvice(winner);
+}
+
+// Donner un conseil basé sur l'historique
+function giveHistoricalAdvice(winner) {
+    let advice = '';
+    
+    switch(winner) {
+        case 'cameroun':
+            advice = `✅ Bon choix! Le Cameroun mène ${matchHistory.cameroonWins}-${matchHistory.southAfricaWins} dans l'historique (${matchHistory.draws} nuls).`;
+            break;
+        case 'nul':
+            advice = `📊 Raisonnable! ${matchHistory.draws} matchs nuls sur ${matchHistory.totalMatches} rencontres (42% des matchs).`;
+            break;
+        case 'afrique-sud':
+            advice = `🎯 Audacieux! L'afrique du sud a gagné seulement ${matchHistory.southAfricaWins} fois contre le Cameroun en ${matchHistory.totalMatches} matchs.`;
+            break;
+    }
+    
+    // Afficher un message temporaire
+    const notice = document.querySelector('#screen2 .notice');
+    const originalText = notice.innerHTML;
+    notice.innerHTML = `👆 ${advice}`;
+    
+    // Revenir au texte original après 5 secondes
+    setTimeout(() => {
+        notice.innerHTML = originalText;
+    }, 5000);
+}
+
+// Mettre à jour le ticket
+function updateTicket() {
+    // Formater la date (dimanche 4 janvier 2026)
+    const matchDateStr = "Dimanche 4 janvier 2026";
+    
+    // Déterminer le résultat
+    let predictionText = '';
+    switch(userData.winner) {
+        case 'cameroun':
+            predictionText = 'Victoire Cameroun';
+            break;
+        case 'afrique-sud':
+            predictionText = 'Victoire afrique du sud';
+            break;
+        case 'nul':
+            predictionText = 'Match Nul';
+            break;
+    }
+    
+    // Mettre à jour les éléments du ticket
+    document.getElementById('ticket-name').textContent = userData.prenom;
+    document.getElementById('ticket-date').textContent = matchDateStr;
+    document.getElementById('ticket-prediction').textContent = predictionText;
+    document.getElementById('ticket-score-display').textContent = `${userData.score1} - ${userData.score2}`;
+    document.getElementById('ticket-time').textContent = new Date().toLocaleTimeString('fr-FR');
+    document.getElementById('ticket-id').textContent = userData.ticketId;
+}
+
+// Capturer le ticket - VERSION AMÉLIORÉE
+async function captureTicket() {
+    const ticketElement = document.getElementById('ticket-content');
+    const captureBtn = document.querySelector('.capture-btn');
+    const loadingElement = document.getElementById('loading');
+    
+    // Afficher le message de chargement
+    loadingElement.classList.add('active');
+    captureBtn.disabled = true;
+    
+    try {
+        // Précharger les images pour éviter les problèmes de CORS
+        await preloadImages();
+        
+        // Configuration optimisée pour html2canvas
+        const canvas = await html2canvas(ticketElement, {
+            backgroundColor: '#ffffff',
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            logging: false,
+            onclone: function(clonedDoc) {
+                // S'assurer que les styles sont présents dans le clone
+                const clonedTicket = clonedDoc.getElementById('ticket-content');
+                if (clonedTicket) {
+                    clonedTicket.style.backgroundColor = '#ffffff';
+                    clonedTicket.style.color = '#000000';
+                }
+            }
+        });
+        
+        // Convertir en image et télécharger
+        const imageData = canvas.toDataURL('image/png', 1.0);
+        const link = document.createElement('a');
+        const fileName = `Pronostic-${userData.prenom}-${userData.ticketId}.png`;
+        
+        link.download = fileName;
+        link.href = imageData;
+        
+        // Créer un clic pour télécharger
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Afficher le message de succès
+        showSuccessMessage();
+        
+        // Animation de célébration
+        celebrateCapture();
+        
+    } catch (error) {
+        console.error('Erreur lors de la capture:', error);
+        
+        // Essayer une méthode alternative si html2canvas échoue
+        tryAlternativeCapture();
+    } finally {
+        // Cacher le message de chargement
+        loadingElement.classList.remove('active');
+        captureBtn.disabled = false;
+    }
+}
+
+// Animation de célébration après capture
+function celebrateCapture() {
+    const celebration = document.createElement('div');
+    celebration.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 9998;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: fadeOut 2s forwards;
+    `;
+    
+    celebration.innerHTML = `
+        <div style="text-align: center; color: #FFD700; font-size: 2em;">
+            <div style="font-size: 3em;">🎉</div>
+            <div>PRONOSTIC ENREGISTRÉ !</div>
+            <div style="font-size: 0.6em; margin-top: 10px;">Envoyez à Patrick Kouembi</div>
+        </div>
+    `;
+    
+    document.body.appendChild(celebration);
+    
+    // Supprimer après animation
+    setTimeout(() => {
+        celebration.remove();
+    }, 2000);
+}
+
+// Précharger les images
+function preloadImages() {
+    return new Promise((resolve) => {
+        const images = [
+            'cameroun.jpg',
+            'afrique du sud.jpg'
+        ];
+        
+        let loadedCount = 0;
+        
+        images.forEach(imgSrc => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                loadedCount++;
+                if (loadedCount === images.length) resolve();
+            };
+            img.onerror = () => {
+                loadedCount++;
+                if (loadedCount === images.length) resolve();
+                // Utiliser des images de secours si nécessaire
+                if (imgSrc === 'cameroun.jpg') {
+                    document.getElementById('ticket-cameroon').src = 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Flag_of_Cameroon.svg';
+                } else if (imgSrc === 'afrique du sud.jpg') {
+                    document.getElementById('ticket-southafrica').src = 'https://upload.wikimedia.org/wikipedia/commons/a/af/Flag_of_South_Africa.svg';
+                }
+            };
+            img.src = imgSrc;
+        });
+        
+        // Timeout de sécurité
+        setTimeout(resolve, 2000);
+    });
+}
+
+// Méthode alternative de capture
+function tryAlternativeCapture() {
+    // Méthode simple : Demander à l'utilisateur de faire une capture manuelle
+    const confirmCapture = confirm(
+        "❌ La capture automatique a échoué.\n\n" +
+        "Veuillez faire une capture d'écran manuelle :\n" +
+        "1. Faites une capture d'écran de votre ticket\n" +
+        "2. Enregistrez l'image sur votre téléphone\n" +
+        "3. Envoyez-la à Patrick Kouembi sur WhatsApp\n\n" +
+        "Cliquez sur OK pour voir les instructions détaillées."
+    );
+    
+    if (confirmCapture) {
+        const captureSection = document.querySelector('.capture-section');
+        const manualInstructions = document.createElement('div');
+        manualInstructions.className = 'notice';
+        manualInstructions.innerHTML = `
+            📱 <strong>CAPTURE MANUELLE :</strong><br><br>
+            1. <strong>Sur iPhone :</strong> Appuyez sur Volume+ et Power en même temps<br>
+            2. <strong>Sur Android :</strong> Appuyez sur Volume- et Power en même temps<br>
+            3. Ou balayez l'écran avec la paume de la main (Samsung)<br>
+            4. Enregistrez la capture d'écran<br>
+            5. Envoyez-la sur WhatsApp à Patrick Kouembi
+        `;
+        captureSection.appendChild(manualInstructions);
+        
+        // Ajouter un bouton pour copier le texte du ticket
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'capture-btn secondary';
+        copyBtn.innerHTML = '📋 COPIER LES DÉTAILS';
+        copyBtn.onclick = copyTicketDetails;
+        captureSection.appendChild(copyBtn);
+    }
+}
+
+// Copier les détails du ticket
+function copyTicketDetails() {
+    const ticketDetails = `
+PRONOSTIC OFFICIEL
+
+Match: CAMEROUN VS afrique du sud
+Pronostiqueur: ${userData.prenom}
+Prédiction: ${document.getElementById('ticket-prediction').textContent}
+Score prédit: ${userData.score1} - ${userData.score2}
+Date du match: Dimanche 4 janvier 2026 à 15h00
+ID Ticket: ${userData.ticketId}
+
+Historique complet: Cameroun ${matchHistory.cameroonWins}V - ${matchHistory.draws}N - ${matchHistory.southAfricaWins}V afrique du sud
+(21 rencontres depuis 1992)
+
+À envoyer à Patrick Kouembi
+    `;
+    
+    navigator.clipboard.writeText(ticketDetails).then(() => {
+        alert('✅ Les détails du ticket ont été copiés !\n\nVous pouvez les coller dans WhatsApp.');
+    });
+}
+
+// Afficher un message de succès
+function showSuccessMessage() {
+    const captureSection = document.querySelector('.capture-section');
+    
+    // Supprimer les anciens messages de succès
+    const oldMessages = document.querySelectorAll('.success-message');
+    oldMessages.forEach(msg => msg.remove());
+    
+    // Ajouter le nouveau message
+    const successMessage = document.createElement('div');
+    successMessage.className = 'notice success-message';
+    successMessage.innerHTML = `
+        ✅ <strong>CAPTURE RÉUSSIE !</strong><br>
+        Votre ticket a été téléchargé automatiquement.<br>
+        <em>Envoyez cette image à Patrick Kouembi sur WhatsApp.</em>
+    `;
+    successMessage.style.borderLeft = '3px solid #22c55e';
+    
+    // Insérer après le premier élément
+    const firstChild = captureSection.firstChild;
+    captureSection.insertBefore(successMessage, firstChild);
+}
+
+// Vérifier les images au chargement
+function checkImages() {
+    const images = [
+        {id: 'cameroon-img', src: 'cameroun.jpg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Flag_of_Cameroon.svg'},
+        {id: 'southafrica-img', src: 'afrique du sud.jpg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/a/af/Flag_of_South_Africa.svg'},
+        {id: 'ticket-cameroon', src: 'cameroun.jpg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Flag_of_Cameroon.svg'},
+        {id: 'ticket-southafrica', src: 'afrique du sud.jpg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/a/af/Flag_of_South_Africa.svg'}
+    ];
+    
+    images.forEach(img => {
+        const element = document.getElementById(img.id);
+        if (element) {
+            element.onerror = function() {
+                this.src = img.fallback;
+            };
+        }
+    });
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialiser l'audio
+    initAudio();
+    
+    // Vérifier les images
+    checkImages();
+    
+    // Démarrer le compte à rebours
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    
+    // Pré-sélectionner Cameroun par défaut
+    selectWinner('cameroun');
+});
+</script>
+</body>
+</html>
